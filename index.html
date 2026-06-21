@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri-Allied: AI Crop Advisory Chatbot Prototype</title>
+  <meta name="description" content="AI-Powered organic agricultural advisory chatbot custom-tailored for mountain crops in Uttarakhand's hill regions. Built for the Mandakini Organic Produce Collective.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Markdown Parser CDN (marked.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Left Sidebar: Settings & Reference -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">🌱</div>
+        <div class="logo-text">
+          <h1>Agri-Allied</h1>
+          <span>Mandakini Collective</span>
+        </div>
+      </div>
+      
+      <!-- Section 1: Settings -->
+      <section class="sidebar-section">
+        <h3>Gemini API Settings</h3>
+        <div class="settings-group">
+          <div class="form-field">
+            <label for="api-key-input">Gemini API Key</label>
+            <input type="password" id="api-key-input" placeholder="AIzaSy..." autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="model-select">Select Model</label>
+            <select id="model-select">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended)</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="save-api-key-btn" type="button">Save Settings</button>
+          
+          <div class="status-badge disconnected" id="status-badge">
+            <span class="status-dot"></span>No Key Entered
+          </div>
+        </div>
+      </section>
+      
+      <!-- Section 2: Quick Assist Templates -->
+      <section class="sidebar-section">
+        <h3>Quick Assistance</h3>
+        <div class="quick-assist-list">
+          <button class="quick-assist-card" data-query="How do I control Kurmula (white grub) in my fields organically?" type="button">
+            <strong>Kurmula (White Grub) Control</strong><br>
+            Expose grubs & apply bio-controls.
+          </button>
+          <button class="quick-assist-card" data-query="My Mandua (Finger Millet) leaves have grayish blast spots. What should I do?" type="button">
+            <strong>Mandua Blast Disease</strong><br>
+            Organic seed spray & treatment.
+          </button>
+          <button class="quick-assist-card" data-query="What is the traditional Baranaja crop system and how does it prevent pests?" type="button">
+            <strong>Baranaja Mixed Cropping</strong><br>
+            12-crop traditional organic method.
+          </button>
+          <button class="quick-assist-card" data-query="How to manage Late Blight in mountain potatoes using organic methods?" type="button">
+            <strong>Potato Late Blight</strong><br>
+            Trichoderma soil treatments & hygiene.
+          </button>
+        </div>
+      </section>
+      
+      <!-- Sidebar Footer: Reference Documentation Links -->
+      <footer class="sidebar-footer">
+        <a href="system_prompt.md" target="_blank" id="sys-prompt-link">
+          📄 View System Prompt Documentation
+        </a>
+        <a href="responsible_ai_reflection.md" target="_blank" id="reflection-link">
+          🛡️ Responsible AI Reflection Note
+        </a>
+        <button class="btn btn-outline" id="clear-chat-btn" style="margin-top: 10px;" type="button">
+          🧹 Clear Chat History
+        </button>
+      </footer>
+    </aside>
+    
+    <!-- Right Panel: Main Chat Application -->
+    <main class="chat-container">
+      
+      <!-- Main Chat Header -->
+      <header class="chat-header">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Sidebar" type="button">☰</button>
+          <div class="header-title">
+            <h2>Agri-Allied Advisory Bot</h2>
+            <p>
+              <span class="guard-active">Uttarakhand Hill Crops Guard Enabled</span>
+              • Organic Focus
+            </p>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme" type="button">🌙</button>
+        </div>
+      </header>
+      
+      <!-- Top Disclaimer Warning Banner -->
+      <div class="disclaimer-banner" id="disclaimer-banner">
+        ⚠️ Warning: This is an AI advisory prototype. Always verify recommendations with a licensed agricultural extension officer.
+      </div>
+      
+      <!-- Chat Message Stream Log -->
+      <div class="chat-messages" id="chat-messages">
+        
+        <!-- Welcome Screen (Visible only when history is empty) -->
+        <div class="welcome-container" id="welcome-container">
+          <div class="welcome-header">
+            <div class="welcome-icon">🌾</div>
+            <h3>Uttarakhand Mountain Crop Advisory</h3>
+            <p>Welcome! This prototype provides organic advisory for hill crops cultivated in Uttarakhand. Please input your agricultural query or choose a quick template on the left.</p>
+          </div>
+          
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-card-icon">🏔️</div>
+              <h4>Hill Crops Focused</h4>
+              <p>Tailored strictly for crops like Mandua, Jhangora, Bhatt, Gahath, Mountain Potatoes, and temperate fruits.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-icon">☘️</div>
+              <h4>100% Organic remedies</h4>
+              <p>Recommends traditional preparations (Jeevamrit, Dashparni) and prohibits synthetic chemical chemicals.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-icon">📋</div>
+              <h4>Structured advice</h4>
+              <p>Provides botanical names, diagnosis analysis, immediate solutions, and long-term remedies.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Bottom Input Control Bar -->
+      <div class="input-panel">
+        <div class="input-container">
+          <textarea id="query-textarea" placeholder="Type your agricultural question here... (e.g., 'My beans have yellow spots, what do I do?')" rows="1" aria-label="Agricultural query input"></textarea>
+          <button class="send-btn" id="send-btn" aria-label="Send Message" type="button">➔</button>
+        </div>
+        <p class="input-footer-disclaimer" id="input-footer-disclaimer">
+          Disclaimer: Responses are generated by AI and may be inaccurate. Confirm all treatments with a licensed agricultural extension officer or local department officials before application.
+        </p>
+      </div>
+      
+    </main>
+    
+  </div>
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
